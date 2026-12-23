@@ -1,0 +1,8 @@
+{
+  "name": "Moonro Legal — Pháp lý doanh nghiệp & Tư vấn 24/7",
+  "description": "Nền tảng pháp lý doanh nghiệp moonrolegal.com tích hợp tra cứu luật, tư vấn chuyên gia 24/7 bảo mật, gói khám sức khỏe pháp lý, thanh toán trực tuyến, quản trị khách hàng CRM và xuất bản blog pháp lý.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

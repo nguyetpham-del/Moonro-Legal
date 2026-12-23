@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["email", "role"]
+    },
+    "CrmLead": {
+      "title": "CrmLead",
+      "description": "Corporate client and sales pipeline record stored in Moonro Legal CRM.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 24 },
+        "taxCode": { "type": "string", "maxLength": 20 },
+        "packageInterest": { "type": "string", "maxLength": 120 },
+        "riskScore": { "type": "number" },
+        "riskLevel": { "type": "string", "enum": ["thap", "trung_binh", "cao", "chua_danh_gia"] },
+        "stage": { "type": "string", "enum": ["moi", "dang_tu_van", "da_bao_gia", "da_ky_hop_dong", "dong"] },
+        "source": { "type": "string", "enum": ["kham_phap_ly", "thanh_toan", "tu_van_24_7", "crm_manual"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "companyName", "contactName", "email", "phone", "stage", "source", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Online payment order for corporate legal health-check packages or lawyer retainers.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 24 },
+        "taxCode": { "type": "string", "maxLength": 20 },
+        "packageId": { "type": "string", "maxLength": 64 },
+        "packageName": { "type": "string", "maxLength": 160 },
+        "subtotal": { "type": "number" },
+        "discountCode": { "type": "string", "maxLength": 32 },
+        "discountAmount": { "type": "number" },
+        "vatAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["vietqr", "napas", "visa_mastercard"] },
+        "paymentStatus": { "type": "string", "enum": ["cho_thanh_toan", "da_xac_nhan", "huy"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "ownerId", "companyName", "contactName", "email", "phone", "packageId", "packageName", "subtotal", "vatAmount", "totalAmount", "paymentMethod", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "Consultation": {
+      "title": "Consultation",
+      "description": "Confidential 24/7 lawyer consultation request escalated or saved by a client.",
+      "type": "object",
+      "properties": {
+        "ticketCode": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "domain": { "type": "string", "maxLength": 80 },
+        "urgency": { "type": "string", "enum": ["binh_thuong", "uu_tien", "khan_cap"] },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "ndaAccepted": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["cho_phan_hoi", "dang_xu_ly", "hoan_thanh"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketCode", "ownerId", "clientName", "email", "domain", "urgency", "subject", "summary", "ndaAccepted", "status", "createdAt", "updatedAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Legal insight article authored, edited, saved as draft, or published on moonrolegal.com.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 3, "maxLength": 180, "pattern": "^[a-z0-9\\-]+$" },
+        "category": { "type": "string", "enum": ["phap_ly_doanh_nghiep", "ma_dau_tu", "hop_dong", "lao_dong", "thue_tuan_thu", "so_huu_tri_tue"] },
+        "excerpt": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "content": { "type": "string", "minLength": 20, "maxLength": 30000 },
+        "coverImage": { "type": "string", "maxLength": 300 },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "authorTitle": { "type": "string", "maxLength": 120 },
+        "tags": { "type": "array" },
+        "readTimeMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "category", "excerpt", "content", "authorUid", "authorName", "readTimeMinutes", "status", "createdAt", "updatedAt"]
+    },
+    "HealthCheckSubmission": {
+      "title": "HealthCheckSubmission",
+      "description": "Completed corporate legal health-check diagnostic result.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "recommendedPackageId": { "type": "string", "maxLength": 64 },
+        "overallScore": { "type": "number" },
+        "riskLevel": { "type": "string", "enum": ["thap", "trung_binh", "cao"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "companyName", "recommendedPackageId", "overallScore", "riskLevel", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role markers"
+    },
+    "/crmLeads/{leadId}": {
+      "schema": { "$ref": "#/entities/CrmLead" },
+      "description": "CRM leads and corporate clients"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Online payment orders for legal packages"
+    },
+    "/consultations/{consultationId}": {
+      "schema": { "$ref": "#/entities/Consultation" },
+      "description": "Confidential 24/7 consultation tickets"
+    },
+    "/blogPosts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Legal blog posts (public when published)"
+    },
+    "/healthCheckSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/HealthCheckSubmission" },
+      "description": "Saved legal health-check diagnostics"
+    }
+  }
+}
