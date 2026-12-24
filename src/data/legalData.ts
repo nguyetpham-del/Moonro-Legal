@@ -64,7 +64,7 @@ export const HEALTH_CHECK_PACKAGES: HealthCheckPackage[] = [
       'Rà soát Giấy chứng nhận ĐKDN, điều lệ & thỏa thuận cổ đông',
       'Thẩm định 05 mẫu hợp đồng thương mại & cung ứng chủ chốt',
       'Kiểm tra hợp đồng lao động, nội quy & nghĩa vụ BHXH bắt buộc',
-      'Báo cáo bản đồ rủi ro phân cấp đỏ - vàng - xanh kèm lộ trình khắc phục',
+      'Báo cáo bản đồ rủi ro phân cấp đỏ, vàng, xanh kèm lộ trình khắc phục',
       '02 giờ tư vấn trực tuyến 1:1 với Luật sư phụ trách doanh nghiệp',
     ],
   },
@@ -80,7 +80,7 @@ export const HEALTH_CHECK_PACKAGES: HealthCheckPackage[] = [
     badgeLabel: 'Khuyến nghị',
     deliverables: [
       'Toàn bộ phạm vi gói Nền tảng SME mở rộng kiểm tra hệ thống ủy quyền HĐQT',
-      'Rà soát tuân thủ bảo vệ dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP',
+      'Rà soát tuân thủ Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15, thay thế NĐ 13/2023)',
       'Đánh giá rủi ro thuế, giao dịch liên kết & hóa đơn điện tử phối hợp chuyên gia',
       'Kiểm toán danh mục sở hữu trí tuệ, nhãn hiệu, bản quyền phần mềm & bí mật kinh doanh',
       'Xây dựng bộ quy chế phòng chống tranh chấp và 05 giờ tư vấn trực tiếp cùng Partner',
@@ -95,7 +95,7 @@ export const HEALTH_CHECK_PACKAGES: HealthCheckPackage[] = [
     turnaround: '20 ngày làm việc',
     auditScope: '110+ đầu mục Due Diligence',
     deliverables: [
-      'Báo cáo Legal Due Diligence (LDD) song ngữ Việt - Anh chuẩn nhà đầu tư quốc tế',
+      'Báo cáo Legal Due Diligence (LDD) song ngữ Việt, Anh chuẩn nhà đầu tư quốc tế',
       'Rà soát toàn bộ giao dịch trọng yếu, tài sản bảo đảm, khoản vay & công nợ tranh chấp',
       'Thiết kế cấu trúc vốn, điều khoản chống pha loãng & cơ chế thoát vốn (Exit Clause)',
       'Đánh giá điều kiện kinh doanh có điều kiện & giấy phép chuyên ngành cho toàn hệ thống',
@@ -138,7 +138,7 @@ export const HEALTH_CHECK_QUESTIONS: HealthCheckQuestion[] = [
   {
     id: 'data',
     domain: 'Dữ liệu cá nhân & IP',
-    question: 'Doanh nghiệp đã thực hiện hồ sơ đánh giá tác động xử lý dữ liệu cá nhân (NĐ 13/2023) và đăng ký nhãn hiệu?',
+    question: 'Doanh nghiệp đã thực hiện hồ sơ đánh giá tác động xử lý dữ liệu cá nhân (Luật 91/2025/QH15, thay thế NĐ 13/2023) và đăng ký nhãn hiệu?',
     options: [
       { label: 'Chưa triển khai hoặc chưa rõ nghĩa vụ tuân thủ', score: 4 },
       { label: 'Đã nộp đơn nhãn hiệu nhưng chưa hoàn thiện quy chế dữ liệu', score: 12 },
@@ -161,20 +161,20 @@ export const STATUTE_LIBRARY: StatuteDocument[] = [
   {
     id: 'ldn-2020',
     documentNumber: '59/2020/QH14',
-    title: 'Luật Doanh nghiệp 2020 (được sửa đổi, bổ sung)',
+    title: 'Luật Doanh nghiệp 2020 (sửa đổi bởi Luật 76/2025/QH15)',
     category: 'phap_ly_doanh_nghiep',
-    effectiveDate: '01/01/2021',
-    status: 'Còn hiệu lực',
-    summary: 'Quy định về thành lập, tổ chức quản lý, tổ chức lại, giải thể và hoạt động có liên quan của doanh nghiệp (TNHH, Cổ phần, Hợp danh, Doanh nghiệp tư nhân).',
+    effectiveDate: '01/07/2025 (bản sửa đổi)',
+    status: 'Cập nhật mới',
+    summary: 'Quy định về thành lập, tổ chức quản lý, tổ chức lại, giải thể doanh nghiệp. Bản sửa đổi 76/2025/QH15 bổ sung quy định kê khai chủ sở hữu hưởng lợi và bãi bỏ tài khoản đăng ký kinh doanh cũ.',
     keyArticles: [
       { article: 'Điều 24', content: 'Điều lệ công ty là văn bản nền tảng quy định cơ cấu tổ chức, tỷ lệ biểu quyết và cơ chế giải quyết bất đồng nội bộ.' },
       { article: 'Điều 47 & 113', content: 'Nghĩa vụ góp đủ vốn trong 90 ngày kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp.' },
-      { article: 'Điều 148', content: 'Tỷ lệ thông qua nghị quyết Đại hội đồng cổ đông (50% và 65% cho các vấn đề trọng yếu).' },
+      { article: 'Chủ sở hữu hưởng lợi', content: 'Bổ sung nghĩa vụ kê khai thông tin chủ sở hữu hưởng lợi theo Luật 76/2025/QH15 nhằm minh bạch hóa sở hữu và phòng chống rửa tiền.' },
     ],
     enterpriseChecklist: [
-      'Cập nhật danh sách cổ đông/thành viên sáng lập và chứng nhận phần vốn góp đúng hạn.',
+      'Cập nhật thông tin chủ sở hữu hưởng lợi và danh sách cổ đông/thành viên sáng lập đúng hạn.',
       'Chuẩn hóa quy chế triệu tập họp trực tuyến của HĐQT/HĐTV.',
-      'Kiểm tra quy định người đại diện theo pháp luật khi có hơn 01 đại diện.',
+      'Sử dụng tài khoản định danh điện tử mới thay thế tài khoản đăng ký kinh doanh cũ đã bãi bỏ.',
     ],
   },
   {
@@ -197,22 +197,22 @@ export const STATUTE_LIBRARY: StatuteDocument[] = [
     ],
   },
   {
-    id: 'nd-13-2023',
-    documentNumber: '13/2023/NĐ-CP',
-    title: 'Nghị định về Bảo vệ dữ liệu cá nhân',
+    id: 'luat-bvdlcn-2025',
+    documentNumber: '91/2025/QH15',
+    title: 'Luật Bảo vệ dữ liệu cá nhân 2025 & NĐ 356/2025/NĐ-CP',
     category: 'thue_tuan_thu',
-    effectiveDate: '01/07/2023',
+    effectiveDate: '01/01/2026',
     status: 'Cập nhật mới',
-    summary: 'Thiết lập nghĩa vụ bắt buộc về thu thập, lưu trữ, xử lý và chuyển dữ liệu cá nhân ra nước ngoài đối với mọi tổ chức, doanh nghiệp hoạt động tại Việt Nam.',
+    summary: 'Thay thế hoàn toàn Nghị định 13/2023/NĐ-CP từ ngày 01/01/2026. Nâng khung pháp lý lên cấp Luật với chế tài xử phạt rõ ràng cho hoạt động thu thập, lưu trữ, xử lý và chuyển dữ liệu cá nhân xuyên biên giới.',
     keyArticles: [
-      { article: 'Điều 11', content: 'Sự đồng ý của chủ thể dữ liệu phải rõ ràng, tự nguyện, có thể in/tái tạo bằng văn bản (không dùng mặc định tích sẵn).' },
-      { article: 'Điều 24', content: 'Trách nhiệm lập và gửi Hồ sơ đánh giá tác động xử lý dữ liệu cá nhân (DPIA) tới cơ quan chuyên trách trong 60 ngày.' },
-      { article: 'Điều 25', content: 'Thủ tục lập hồ sơ đánh giá tác động khi chuyển dữ liệu cá nhân ra nước ngoài.' },
+      { article: 'Thay thế NĐ 13/2023', content: 'Áp dụng biểu mẫu và quy định mới theo Luật 91/2025/QH15 và Nghị định hướng dẫn 356/2025/NĐ-CP.' },
+      { article: 'Chế tài xử phạt', content: 'Phạt nặng hành vi mua bán dữ liệu cá nhân trái phép hoặc vi phạm chuyển dữ liệu xuyên biên giới.' },
+      { article: 'Quyền chủ thể dữ liệu', content: 'Củng cố quyền được biết, đồng ý, truy cập, chỉnh sửa, xóa và yêu cầu bồi thường thiệt hại.' },
     ],
     enterpriseChecklist: [
-      'Kiểm kê toàn bộ luồng dữ liệu khách hàng, nhân sự và phần mềm SaaS/Cloud nước ngoài.',
-      'Cập nhật chính sách quyền riêng tư và biểu mẫu thu thập sự đồng ý trên website.',
-      'Bổ nhiệm bộ phận/nhân sự phụ trách bảo vệ dữ liệu cá nhân nội bộ.',
+      'Cập nhật lại hồ sơ đánh giá tác động xử lý dữ liệu cá nhân theo biểu mẫu Nghị định 356/2025/NĐ-CP.',
+      'Rà soát chính sách quyền riêng tư và quy trình thu thập sự đồng ý trên website.',
+      'Bổ nhiệm nhân sự/bộ phận phụ trách bảo vệ dữ liệu cá nhân nội bộ.',
     ],
   },
   {
@@ -272,6 +272,104 @@ export const STATUTE_LIBRARY: StatuteDocument[] = [
 
 export const SEEDED_BLOG_POSTS: BlogPost[] = [
   {
+    id: 'seed-kham-suc-khoe-phap-ly-toan-dien',
+    title: 'Khám Sức Khỏe Pháp Lý Doanh Nghiệp Toàn Diện: Đừng để "cơn đột quỵ pháp lý" xóa sổ thành quả kinh doanh',
+    slug: 'kham-suc-khoe-phap-ly-doanh-nghiep-toan-dien',
+    category: 'phap_ly_doanh_nghiep',
+    excerpt:
+      'Khám sức khỏe pháp lý doanh nghiệp toàn diện (Legal Health Check) là bản chụp CT toàn thân giúp phát hiện sớm các lỗ hổng về quản trị, hợp đồng, nhân sự, dữ liệu và thuế trước khi trở thành khủng hoảng.',
+    content: `Trong kinh doanh, 90% chủ doanh nghiệp SME và các nhà bán lẻ chỉ dồn toàn lực vào Doanh thu, Marketing, Vận hành... mà bỏ quên một "quả bom nổ chậm" nằm ngay dưới chân mình là rủi ro pháp lý.
+
+Founder chỉ tìm đến luật sư khi tài khoản công ty bị phong tỏa, cơ quan thuế gửi quyết định truy thu hàng tỷ đồng, hoặc đối tác đồng sáng lập (Co-founder) trở mặt chiếm quyền kiểm soát. Lúc đó, mọi giải pháp chỉ còn là "chữa cháy" với cái giá cực đắt.
+
+Khám sức khỏe pháp lý doanh nghiệp toàn diện (Legal Health Check) là bản chụp CT toàn thân doanh nghiệp giúp bạn phát hiện sớm các "khối u" hợp đồng, quản trị và thuế trước khi chúng di căn thành khủng hoảng.
+
+## "Tử Huyệt" Pháp Lý Khiến Doanh Nghiệp Đang Tăng Trưởng Bỗng Nhiên Gục Ngã
+
+Qua thực tiễn xử lý hàng trăm vụ tranh chấp thương mại và tái cấu trúc doanh nghiệp tại Việt Nam, 85% doanh nghiệp vừa và nhỏ đều mắc phải ít nhất 2 trong 4 lỗ hổng chí mạng sau:
+
+### 1. Quản trị nội bộ lỏng lẻo: "Góp vốn bằng niềm tin, chia tay bằng tòa án"
+
+- **Thực trạng:** Các Co-founder lập công ty chỉ dựa trên Điều lệ mẫu tải trên mạng. Không có Thỏa thuận cổ đông (SHA), không có cơ chế giải quyết bế tắc (Deadlock) khi tỷ lệ góp vốn là 50-50, và không có điều khoản chống pha loãng hay ràng buộc không cạnh tranh (Non-compete).
+- **Hậu quả:** Khi công ty bắt đầu có lãi, mâu thuẫn bùng phát. Một bên lập "công ty sân sau" rút ruột khách hàng, bên còn lại bất lực nhìn doanh nghiệp tê liệt vì không thể triệu tập họp hay thông qua nghị quyết.
+
+### 2. Hợp đồng thương mại sơ sài: "Ký cho có, đến lúc đền bù mới ngã ngửa"
+
+- **Thực trạng:** Sử dụng một mẫu hợp đồng duy nhất cho mọi giao dịch; thiếu điều khoản giới hạn trách nhiệm, thiếu cơ chế phạt vi phạm và bồi thường thiệt hại độc lập, hoặc quy định bất khả kháng mơ hồ.
+- **Hậu quả:** Đối tác giao hàng chậm làm đứt gãy chuỗi cung ứng mùa cao điểm (Mega Sale), nhưng bạn không thể phạt hay đòi bồi thường vì hợp đồng không cài cắm điều khoản chế tài đủ mạnh. Ngược lại, bạn dễ dàng bị khách hàng lớn ép điều khoản, giam công nợ vô thời hạn.
+
+### 3. Rủi ro Nhân sự & Bảo mật dữ liệu: "Chảy máu chất xám và tệp khách hàng"
+
+- **Thực trạng:** Hợp đồng lao động sai loại, quy chế lương thưởng không rõ ràng, thiếu thỏa thuận bảo mật thông tin (NDA) và quyền sở hữu trí tuệ đối với tài sản số (fanpage, dữ liệu CRM, mã nguồn, thiết kế).
+- **Hậu quả:** Nhân sự chủ chốt nghỉ việc, mang theo toàn bộ data khách hàng sang đối thủ hoặc tự mở shop cạnh tranh trực tiếp. Khi bị sa thải, họ quay ngược lại kiện doanh nghiệp ra tòa vì "sa thải trái pháp luật" (theo Bộ luật Lao động 2019), buộc công ty phải bồi thường và nhận trở lại làm việc.
+
+### 4. Tuân thủ Thuế, Thương mại điện tử & Giấy phép con
+
+- **Thực trạng:** Doanh thu trên sàn TMĐT, website, social commerce tăng vọt nhưng dòng tiền cá nhân và pháp nhân lẫn lộn; kinh doanh ngành nghề có điều kiện (mỹ phẩm, thực phẩm chức năng, giáo dục...) nhưng thiếu giấy phép con hoặc công bố sản phẩm sai quy định.
+- **Hậu quả:** Bị truy thu thuế, phạt chậm nộp lên tới hàng trăm triệu hoặc hàng tỷ đồng; bị đình chỉ hoạt động hoặc gỡ bỏ gian hàng ngay giữa mùa cao điểm bán hàng.
+
+## Khám Sức Khỏe Pháp Lý Toàn Diện Gồm Những Gì? (5 Hạng Mục Cốt Lõi)
+
+Một quy trình Legal Health Check chuẩn mực không chỉ dừng lại ở việc "đọc lướt giấy tờ", mà là sự rà soát chuyên sâu trên 5 trụ cột sống còn của doanh nghiệp (gồm hạng mục rà soát, nội dung kiểm tra trọng tâm và mục tiêu bảo vệ thân chủ):
+
+### 1. Cấu trúc Vốn & Quản trị Nội bộ
+- **Nội dung kiểm tra trọng tâm:** Điều lệ công ty, Thỏa thuận cổ đông (SHA), Biên bản họp ĐHĐCĐ/HĐQT, Sổ đăng ký cổ đông.
+- **Mục tiêu bảo vệ thân chủ:** Khóa chặt quyền kiểm soát của Founder; ngăn chặn nguy cơ bị thâu tóm hoặc bế tắc quản trị.
+
+### 2. Hệ thống Hợp đồng Thương mại
+- **Nội dung kiểm tra trọng tâm:** Hợp đồng mua bán, phân phối, đại lý, hợp tác kinh doanh (BCC), SLA với đối tác vận hành.
+- **Mục tiêu bảo vệ thân chủ:** Xóa bỏ các "bẫy" bất lợi; cài cắm điều khoản bảo vệ dòng tiền và quyền đơn phương chấm dứt an toàn.
+
+### 3. Lao động & Sở hữu Trí tuệ (IP)
+- **Nội dung kiểm tra trọng tâm:** Hợp đồng lao động, Nội quy lao động, Thỏa thuận bảo mật (NDA), Đăng ký nhãn hiệu, bản quyền.
+- **Mục tiêu bảo vệ thân chủ:** Ngăn chặn nhân sự đánh cắp data và bí mật kinh doanh; bảo vệ thương hiệu trước nạn hàng giả, nhái.
+
+### 4. Tuân thủ & Giấy phép Con
+- **Nội dung kiểm tra trọng tâm:** Giấy chứng nhận ĐKDN, Giấy phép kinh doanh có điều kiện, quy định về TMĐT và bảo vệ dữ liệu cá nhân (theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP có hiệu lực từ 01/01/2026, thay thế Nghị định 13/2023/NĐ-CP).
+- **Mục tiêu bảo vệ thân chủ:** Đảm bảo vận hành hợp pháp 100%, tránh rủi ro bị phạt hành chính hoặc đình chỉ hoạt động đột ngột.
+
+### 5. Sức khỏe Thuế & Công nợ
+- **Nội dung kiểm tra trọng tâm:** Cấu trúc hóa đơn, chứng từ chi phí hợp lệ, quy trình thu hồi nợ xấu và xử lý tranh chấp thương mại.
+- **Mục tiêu bảo vệ thân chủ:** Tối ưu nghĩa vụ thuế hợp pháp; chuẩn hóa hồ sơ để sẵn sàng thu hồi công nợ qua Tòa án hoặc Trọng tài.
+
+## Quy Trình 4 Bước Thực Hiện "Khám Sức Khỏe Pháp Lý" Chuẩn Chuyên Gia
+
+- **Bước 1: Thu thập & Khoanh vùng rủi ro (Legal Intake):** Rà soát toàn bộ hồ sơ pháp lý hiện hành của doanh nghiệp dựa trên mô hình kinh doanh thực tế (B2B, B2C, Bán lẻ đa kênh, Chuỗi nhượng quyền...).
+- **Bước 2: Chẩn đoán & Đánh giá mức độ nghiêm trọng (Risk Scoring):** Phân loại các lỗ hổng thành 3 cấp độ gồm **Đỏ** (Nguy cơ mất tiền hoặc đình chỉ ngay lập tức), **Vàng** (Rủi ro tiềm ẩn khi có tranh chấp), và **Xanh** (Cần tối ưu để chuẩn hóa).
+- **Bước 3: Xây dựng Phác đồ Điều trị & Tái cấu trúc (Remediation Plan):** Đưa ra giải pháp thực chiến cho từng lỗ hổng: sửa đổi Điều lệ, soạn lại bộ Hợp đồng mẫu chuẩn, thiết lập quy chế nội bộ, hoàn thiện giấy phép.
+- **Bước 4: Thiết lập Hàng rào Phòng vệ Dài hạn (Legal Shield):** Bàn giao bộ công cụ pháp lý chuẩn hóa và hướng dẫn đội ngũ vận hành áp dụng để doanh nghiệp tự miễn nhiễm với các rủi ro tương tự trong tương lai.
+
+## Khi Nào Doanh Nghiệp Của Bạn Bắt Buộc Phải "Đi Khám" Ngay Lập Tức?
+
+Đừng đợi đến khi có trát của Tòa án hay quyết định thanh tra thuế. Hãy kích hoạt gói Khám sức khỏe pháp lý toàn diện ngay nếu doanh nghiệp của bạn đang ở một trong các giai đoạn sau:
+
+- Doanh thu bắt đầu tăng trưởng nóng, mở rộng quy mô nhân sự trên 20 người hoặc mở thêm chi nhánh, chuỗi cửa hàng.
+- Chuẩn bị gọi vốn từ nhà đầu tư thiên thần, quỹ đầu tư (VC/PE) hoặc chuẩn bị M&A, nhượng quyền thương hiệu.
+- Có sự thay đổi về cơ cấu cổ đông, thêm hoặc bớt Co-founder, hoặc đang có dấu hiệu mâu thuẫn lợi ích nội bộ.
+- Chưa từng có luật sư rà soát lại toàn bộ hệ thống hợp đồng và quy chế nội bộ trong vòng 12 tháng qua.
+
+## Lời Khuyên Từ Cố Vấn Pháp Lý Chiến Lược
+
+> "Chi phí để phòng ngừa một rủi ro pháp lý luôn rẻ hơn gấp 10 đến 100 lần chi phí để giải quyết một vụ kiện hay một đợt truy thu thuế. Một doanh nghiệp vững mạnh không chỉ là doanh nghiệp kiếm được nhiều tiền, mà là doanh nghiệp giữ được tiền và bảo vệ được quyền kiểm soát của người sáng lập."
+
+Bạn có chắc chắn doanh nghiệp của mình đang không ôm một "quả bom pháp lý" nào?
+
+**Đăng Ký Gói Khám Sức Khỏe Pháp Lý Doanh Nghiệp Ngay Hôm Nay** và nhận ngay: **Báo cáo chẩn đoán 15+ điểm rủi ro trọng yếu & Bộ Checklist chuẩn hóa pháp lý dành riêng cho mô hình kinh doanh của bạn.**
+
+Cam kết **bảo mật thông tin tuyệt đối 100%** bằng thỏa thuận bảo mật (NDA) trước khi tiếp nhận hồ sơ.`,
+    coverImage: ASSETS.heroBoardroom,
+    authorUid: 'moonro-editorial',
+    authorName: 'Ban Biên tập Moonro Legal',
+    authorTitle: 'Phòng Pháp Lý Doanh Nghiệp Toàn Diện, Moonro Legal',
+    tags: ['Khám sức khỏe pháp lý', 'Legal Health Check', 'Quản trị SME', 'Phòng ngừa rủi ro', 'Tuân thủ doanh nghiệp'],
+    readTimeMinutes: 7,
+    status: 'published',
+    publishedAt: '2026-12-24T14:15:00.000Z',
+    createdAt: '2026-12-24T14:15:00.000Z',
+    updatedAt: '2026-12-24T14:15:00.000Z',
+    isSeeded: true,
+  },
+  {
     id: 'seed-luat-bao-hiem-xa-hoi-2024',
     title: 'Toàn văn Luật Bảo hiểm xã hội 2024 (hiệu lực từ 01/07/2025) & những điểm mới trọng tâm',
     slug: 'toan-van-luat-bao-hiem-xa-hoi-2024',
@@ -282,7 +380,7 @@ export const SEEDED_BLOG_POSTS: BlogPost[] = [
     coverImage: ASSETS.corporateGovernance,
     authorUid: 'moonro-editorial',
     authorName: 'Ban Biên tập Moonro Legal',
-    authorTitle: 'Phòng Pháp chế Lao động & Tuân thủ — Moonro Legal',
+    authorTitle: 'Phòng Pháp chế Lao động & Tuân thủ, Moonro Legal',
     tags: ['Luật BHXH 2024', 'Bảo hiểm xã hội', 'Lao động', 'Tuân thủ doanh nghiệp'],
     readTimeMinutes: 60,
     status: 'published',
@@ -305,19 +403,19 @@ export const SEEDED_BLOG_POSTS: BlogPost[] = [
 ## 2. Hợp đồng thương mại vượt trần phạt 8%
 Theo Điều 301 Luật Thương mại 2005, mức phạt vi phạm bị giới hạn tối đa 8% giá trị phần nghĩa vụ bị vi phạm. Rất nhiều doanh nghiệp đưa mức phạt 20–30% vào hợp đồng nhưng điều khoản này dễ bị tuyên vô hiệu một phần khi tranh chấp.
 
-## 3. Lỗ hổng dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP
-Doanh nghiệp sử dụng CRM, phần mềm nhân sự hoặc dịch vụ đám mây có máy chủ đặt tại nước ngoài đều phải hoàn thiện Hồ sơ đánh giá tác động xử lý và chuyển dữ liệu cá nhân ra nước ngoài.
+## 3. Lỗ hổng dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân 2025
+Từ ngày 01/01/2026, Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP đã thay thế hoàn toàn Nghị định 13/2023/NĐ-CP. Doanh nghiệp sử dụng CRM, phần mềm nhân sự hoặc dịch vụ đám mây đặt máy chủ tại nước ngoài cần rà soát lại biểu mẫu và hồ sơ đánh giá tác động theo quy định mới.
 
 > Khuyến nghị từ Moonro Legal: Doanh nghiệp tăng trưởng nên thực hiện kỳ khám sức khỏe pháp lý định kỳ 12 tháng/lần để chuyển rủi ro từ bị động sang có thể định lượng và kiểm soát.
 
 ## Lộ trình thực hiện gợi ý
 - Bước 1: Kiểm kê toàn bộ hồ sơ pháp nhân, hợp đồng trọng yếu và nhân sự.
-- Bước 2: Phân loại rủi ro theo mức độ nghiêm trọng (Đỏ - Vàng - Xanh).
+- Bước 2: Phân loại rủi ro theo mức độ nghiêm trọng (Đỏ, Vàng, Xanh).
 - Bước 3: Ưu tiên khắc phục nhóm rủi ro có nguy cơ đình chỉ hoạt động hoặc thất thoát dòng tiền trong 30 ngày đầu.`,
     coverImage: ASSETS.healthCheckReview,
     authorUid: 'moonro-editorial',
     authorName: 'LS. Phạm Minh Nguyệt',
-    authorTitle: 'Luật sư Điều hành — Moonro Legal',
+    authorTitle: 'Luật sư Điều hành, Moonro Legal',
     tags: ['Khám pháp lý', 'Quản trị SME', 'Tuân thủ 2026'],
     readTimeMinutes: 5,
     status: 'published',
@@ -564,7 +662,7 @@ export const INCORPORATION_PACKAGES: HealthCheckPackage[] = [
       'Toàn bộ hạng mục gói Cơ bản kèm ưu tiên xử lý nhanh 03–05 ngày',
       'Tích hợp chữ ký số USB Token (01 năm) & gói 300 hóa đơn điện tử',
       'Hỗ trợ mở tài khoản ngân hàng doanh nghiệp & đăng ký nộp thuế điện tử',
-      'Khai báo thuế ban đầu, nộp tờ khai lệ phí môn bài & bảng hiệu công ty',
+      'Khai báo thuế ban đầu & bảng hiệu công ty (không tính phí tờ khai lệ phí môn bài do đã bãi bỏ từ 01/01/2026)',
       'Tra cứu sơ bộ khả năng bảo hộ tên thương hiệu & tư vấn 01 giờ cùng Luật sư',
     ],
   },
@@ -579,7 +677,7 @@ export const INCORPORATION_PACKAGES: HealthCheckPackage[] = [
     deliverables: [
       'Tư vấn điều kiện tiếp cận thị trường & tỷ lệ vốn nước ngoài theo WTO',
       'Thực hiện trọn gói Giấy chứng nhận đăng ký đầu tư (IRC) và ERC',
-      'Soạn thảo Điều lệ song ngữ Việt – Anh & dự thảo Thỏa thuận cổ đông (SHA)',
+      'Soạn thảo Điều lệ song ngữ Việt, Anh & dự thảo Thỏa thuận cổ đông (SHA)',
       'Hướng dẫn mở tài khoản vốn đầu tư trực tiếp (DICA) đúng quy định NHNN',
       'Rà soát hợp đồng thuê trụ sở & đồng hành pháp lý 30 ngày đầu vận hành',
     ],
@@ -592,7 +690,7 @@ export const IP_BRAND_PACKAGES: HealthCheckPackage[] = [
     name: 'Đăng ký Nhãn hiệu cơ bản',
     audience: 'Bảo hộ tên thương hiệu hoặc logo cho 01 nhóm Nice',
     priceVnd: 4_200_000,
-    billingCycle: 'mỗi đơn / 01 nhóm sản phẩm – dịch vụ',
+    billingCycle: 'mỗi đơn / 01 nhóm sản phẩm, dịch vụ',
     turnaround: '02–03 ngày nộp đơn',
     auditScope: '01 nhóm phân loại Nice',
     deliverables: [
@@ -705,7 +803,7 @@ export const TAX_ACCOUNTING_PACKAGES: HealthCheckPackage[] = [
     auditScope: 'Tối đa 30 hóa đơn / quý',
     deliverables: [
       'Lập và nộp tờ khai thuế GTGT, TNCN định kỳ theo quý đúng thời hạn',
-      'Kiểm tra tính hợp lệ, hợp pháp của hóa đơn điện tử đầu vào – đầu ra',
+      'Kiểm tra tính hợp lệ, hợp pháp của hóa đơn điện tử đầu vào và đầu ra',
       'Cân đối số liệu tạm tính thuế TNDN hàng quý và nhắc lịch nộp thuế',
       'Lưu trữ sổ sách kế toán điện tử và bàn giao chứng từ cuối kỳ',
       'Hỗ trợ hỏi đáp nghiệp vụ hóa đơn, chứng từ qua cổng tư vấn Moonro',
@@ -723,7 +821,7 @@ export const TAX_ACCOUNTING_PACKAGES: HealthCheckPackage[] = [
     badgeLabel: 'Khuyến nghị',
     deliverables: [
       'Toàn bộ phạm vi gói Cơ bản kèm lập bảng lương, BHXH & khấu trừ TNCN',
-      'Hạch toán chi tiết chứng từ, quản lý công nợ phải thu – phải trả & tồn kho',
+      'Hạch toán chi tiết chứng từ, quản lý công nợ phải thu, phải trả & tồn kho',
       'Rà soát chi phí được trừ / không được trừ theo quy định thuế TNDN hiện hành',
       'Lập Báo cáo tài chính (BCTC) & quyết toán thuế TNDN, TNCN cuối năm',
       'Phối hợp Luật sư doanh nghiệp rà soát rủi ro thuế định kỳ mỗi 6 tháng',
@@ -740,9 +838,9 @@ export const TAX_ACCOUNTING_PACKAGES: HealthCheckPackage[] = [
     deliverables: [
       'Đứng tên/đồng hành cùng Kế toán trưởng soát xét toàn bộ hệ thống sổ sách',
       'Tư vấn thuế nhà thầu nước ngoài (FCT), hoàn thuế GTGT & ưu đãi đầu tư',
-      'Kiểm tra rủi ro giao dịch liên kết theo Nghị định 132/2020/NĐ-CP',
+      'Kiểm tra rủi ro giao dịch liên kết theo Nghị định 132/2020/NĐ-CP (sửa đổi bởi Nghị định 20/2025/NĐ-CP)',
       'Đại diện làm việc, giải trình số liệu khi cơ quan thuế kiểm tra/thanh tra',
-      'Báo cáo quản trị tài chính – thuế song ngữ Việt – Anh gửi Ban lãnh đạo',
+      'Báo cáo quản trị tài chính và thuế song ngữ Việt, Anh gửi Ban lãnh đạo',
     ],
   },
 ];
@@ -772,10 +870,10 @@ export const TAX_COMPLIANCE_STEPS = [
 
 export const TAX_FILING_DEADLINES = [
   {
-    report: 'Lệ phí môn bài',
-    cadence: 'Hàng năm',
-    deadline: '30/01 hàng năm (hoặc 30/01 năm sau nếu mới thành lập)',
-    note: 'Miễn năm đầu cho doanh nghiệp thành lập mới',
+    report: 'Lệ phí môn bài (Đã bãi bỏ)',
+    cadence: 'Ngừng thu từ 01/01/2026',
+    deadline: 'Không còn phải kê khai/nộp',
+    note: 'Đã bãi bỏ theo Nghị quyết 198/2025/QH15 & Nghị định 362/2025/NĐ-CP. Chỉ cần hoàn tất nghĩa vụ còn nợ đọng của các năm trước 2026 (nếu có).',
   },
   {
     report: 'Tờ khai thuế GTGT & TNCN theo tháng',
@@ -803,4 +901,153 @@ export const TAX_FILING_DEADLINES = [
   },
 ];
 
+export interface AccountingPriceRow {
+  invoices: string;
+  quarterlyPrice: string;
+  monthlyEquivalent?: string;
+}
+
+export interface AccountingPriceCategory {
+  id: 'trading' | 'service' | 'manufacturing';
+  order: string;
+  label: string;
+  shortTitle: string;
+  posterImage: string;
+  posterAlt: string;
+  applicableTypesHeading: string;
+  applicableTypes: string[];
+  rows: AccountingPriceRow[];
+}
+
+export const ACCOUNTING_INCLUDED_SERVICES = [
+  'Kê khai & nộp báo cáo thuế hàng tháng/quý đúng hạn',
+  'Hạch toán sổ sách, chứng từ chuẩn theo quy định',
+  'Lập Báo cáo tài chính cuối năm',
+  'Hỗ trợ giải trình với cơ quan thuế',
+];
+
+export const ACCOUNTING_HOTLINES = [
+  { name: 'Ms. My', phone: '0903 867 054', tel: '0903867054' },
+  { name: 'Ms. Nương', phone: '0972 968 709', tel: '0972968709' },
+];
+
+export const ACCOUNTING_REFERENCE_PRICE_TABLES: AccountingPriceCategory[] = [
+  {
+    id: 'trading',
+    order: '01',
+    label: 'Thương mại',
+    shortTitle: 'Bảng giá dịch vụ kế toán Thương mại',
+    posterImage: '/assets/aistudio/6145644755568760419_11eaa632.jpg',
+    posterAlt: 'Bảng giá gốc dịch vụ kế toán Thương mại, Moonro Accounting',
+    applicableTypesHeading: 'Loại hình Thương mại',
+    applicableTypes: [
+      'Cửa hàng, shop, siêu thị',
+      'Nhà hàng, quán ăn, cafe',
+      'Kinh doanh bán buôn, bán lẻ',
+      'Hoạt động thương mại khác...',
+    ],
+    rows: [
+      { invoices: 'Không có hóa đơn', quarterlyPrice: '500.000đ/quý' },
+      { invoices: 'Từ 1 – 9 hóa đơn', quarterlyPrice: '2.100.000đ/quý', monthlyEquivalent: '700.000đ/tháng' },
+      { invoices: 'Từ 10 – 15 hóa đơn', quarterlyPrice: '2.700.000đ/quý', monthlyEquivalent: '900.000đ/tháng' },
+      { invoices: 'Từ 15 – 30 hóa đơn', quarterlyPrice: '3.300.000đ/quý', monthlyEquivalent: '1.100.000đ/tháng' },
+      { invoices: 'Từ 31 – 45 hóa đơn', quarterlyPrice: '3.900.000đ/quý', monthlyEquivalent: '1.300.000đ/tháng' },
+      { invoices: 'Từ 46 – 60 hóa đơn', quarterlyPrice: '4.500.000đ/quý', monthlyEquivalent: '1.500.000đ/tháng' },
+      { invoices: 'Từ 61 – 75 hóa đơn', quarterlyPrice: '5.700.000đ/quý', monthlyEquivalent: '1.700.000đ/tháng' },
+      { invoices: 'Từ 76 – 90 hóa đơn', quarterlyPrice: '6.700.000đ/quý', monthlyEquivalent: '1.900.000đ/tháng' },
+      { invoices: 'Từ 91 – 105 hóa đơn', quarterlyPrice: '6.300.000đ/quý', monthlyEquivalent: '2.100.000đ/tháng' },
+      { invoices: 'Từ 120 hóa đơn trở lên', quarterlyPrice: '-' },
+    ],
+  },
+  {
+    id: 'service',
+    order: '02',
+    label: 'Dịch vụ',
+    shortTitle: 'Bảng giá dịch vụ kế toán Dịch vụ',
+    posterImage: '/assets/aistudio/6145644755568760420_67af001a.jpg',
+    posterAlt: 'Bảng giá gốc dịch vụ kế toán Dịch vụ, Moonro Accounting',
+    applicableTypesHeading: 'Loại hình Dịch vụ',
+    applicableTypes: [
+      'Spa, làm đẹp, thẩm mỹ',
+      'Giáo dục, đào tạo',
+      'Tư vấn, thiết kế, công nghệ',
+      'Các loại hình dịch vụ khác...',
+    ],
+    rows: [
+      { invoices: 'Không có hóa đơn', quarterlyPrice: '500.000đ/quý' },
+      { invoices: 'Từ 1 – 9 hóa đơn', quarterlyPrice: '1.800.000đ/quý', monthlyEquivalent: '600.000đ/tháng' },
+      { invoices: 'Từ 10 – 15 hóa đơn', quarterlyPrice: '2.400.000đ/quý', monthlyEquivalent: '800.000đ/tháng' },
+      { invoices: 'Từ 15 – 30 hóa đơn', quarterlyPrice: '3.000.000đ/quý', monthlyEquivalent: '1.000.000đ/tháng' },
+      { invoices: 'Từ 31 – 45 hóa đơn', quarterlyPrice: '3.900.000đ/quý', monthlyEquivalent: '1.300.000đ/tháng' },
+      { invoices: 'Từ 46 – 60 hóa đơn', quarterlyPrice: '4.800.000đ/quý', monthlyEquivalent: '1.600.000đ/tháng' },
+      { invoices: 'Từ 61 – 75 hóa đơn', quarterlyPrice: '5.400.000đ/quý', monthlyEquivalent: '1.800.000đ/tháng' },
+      { invoices: 'Từ 76 – 90 hóa đơn', quarterlyPrice: '6.300.000đ/quý', monthlyEquivalent: '2.100.000đ/tháng' },
+      { invoices: 'Từ 91 – 105 hóa đơn', quarterlyPrice: '7.200.000đ/quý', monthlyEquivalent: '2.400.000đ/tháng' },
+      { invoices: 'Từ 106 – 120 hóa đơn', quarterlyPrice: '8.400.000đ/quý', monthlyEquivalent: '2.800.000đ/tháng' },
+      { invoices: 'Từ 120 hóa đơn trở lên', quarterlyPrice: 'Phụ thu 20.000đ cho mỗi hóa đơn phát sinh' },
+    ],
+  },
+  {
+    id: 'manufacturing',
+    order: '03',
+    label: 'Sản xuất & Xây dựng',
+    shortTitle: 'Bảng giá dịch vụ kế toán Sản xuất & Xây dựng',
+    posterImage: '/assets/aistudio/6145644755568760418_c2ef70a6.jpg',
+    posterAlt: 'Bảng giá gốc dịch vụ kế toán Sản xuất & Xây dựng, Moonro Accounting',
+    applicableTypesHeading: 'Loại hình Sản xuất & Xây dựng',
+    applicableTypes: [
+      'Sản xuất, gia công',
+      'Xây dựng, lắp đặt',
+      'Xuất nhập khẩu',
+      'Các ngành nghề khác...',
+    ],
+    rows: [
+      { invoices: 'Không có hóa đơn', quarterlyPrice: '500.000đ/quý' },
+      { invoices: 'Từ 1 – 9 hóa đơn', quarterlyPrice: '2.400.000đ/quý', monthlyEquivalent: '800.000đ/tháng' },
+      { invoices: 'Từ 10 – 15 hóa đơn', quarterlyPrice: '3.000.000đ/quý', monthlyEquivalent: '1.000.000đ/tháng' },
+      { invoices: 'Từ 15 – 30 hóa đơn', quarterlyPrice: '3.800.000đ/quý', monthlyEquivalent: '1.300.000đ/tháng' },
+      { invoices: 'Từ 31 – 45 hóa đơn', quarterlyPrice: '4.800.000đ/quý', monthlyEquivalent: '1.600.000đ/tháng' },
+      { invoices: 'Từ 46 – 60 hóa đơn', quarterlyPrice: '5.700.000đ/quý', monthlyEquivalent: '1.900.000đ/tháng' },
+      { invoices: 'Từ 61 – 75 hóa đơn', quarterlyPrice: '7.200.000đ/quý', monthlyEquivalent: '2.400.000đ/tháng' },
+      { invoices: 'Từ 76 – 90 hóa đơn', quarterlyPrice: '8.400.000đ/quý', monthlyEquivalent: '2.200.000đ/tháng' },
+      { invoices: 'Từ 91 – 105 hóa đơn', quarterlyPrice: '9.600.000đ/quý', monthlyEquivalent: '3.200.000đ/tháng' },
+      { invoices: 'Từ 106 – 120 hóa đơn', quarterlyPrice: '10.800.000đ/quý', monthlyEquivalent: '3.600.000đ/tháng' },
+      { invoices: 'Từ 120 hóa đơn trở lên', quarterlyPrice: 'Phụ thu 20.000đ cho mỗi hóa đơn phát sinh' },
+    ],
+  },
+];
+
+export interface PolicyTransparencyItem {
+  status: 'removed' | 'added';
+  title: string;
+  basis: string;
+  detail: string;
+}
+
+export const POLICY_TRANSPARENCY_UPDATES: PolicyTransparencyItem[] = [
+  {
+    status: 'removed',
+    title: 'Lệ phí môn bài hằng năm',
+    basis: 'NQ 198/2025/QH15 & NĐ 362/2025/NĐ-CP',
+    detail: 'Chấm dứt thu và nộp từ 01/01/2026 cho doanh nghiệp, hộ kinh doanh. Moonro không thu phí lập tờ khai này.',
+  },
+  {
+    status: 'removed',
+    title: 'Nghị định 13/2023/NĐ-CP & tài khoản đăng ký DN cũ',
+    basis: 'Thay thế từ 01/07/2025 & 01/01/2026',
+    detail: 'Không tư vấn lại hồ sơ cũ đã hết hiệu lực; chỉ thực hiện đúng theo văn bản mới đang áp dụng.',
+  },
+  {
+    status: 'added',
+    title: 'Luật Bảo hiểm xã hội 2024 (hiệu lực 01/07/2025)',
+    basis: 'Mở rộng đối tượng & chế tài chậm đóng',
+    detail: 'Bổ sung chủ hộ kinh doanh có đăng ký, người quản lý không hưởng lương và điều kiện lương hưu 15 năm.',
+  },
+  {
+    status: 'added',
+    title: 'Luật BVDLCN 2025, NĐ 20/2025 & Luật DN 76/2025',
+    basis: 'Hiệu lực 2025 và 01/01/2026',
+    detail: 'Cập nhật hồ sơ dữ liệu cá nhân theo NĐ 356/2025, Phụ lục I giao dịch liên kết mới và kê khai chủ sở hữu hưởng lợi.',
+  },
+];
 

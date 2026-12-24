@@ -31,7 +31,7 @@ const PROCESS_STEPS = [
   },
   {
     step: '03.',
-    title: 'Bản đồ rủi ro Đỏ–Vàng–Xanh',
+    title: 'Bản đồ rủi ro Đỏ, Vàng, Xanh',
     desc: 'Báo cáo định lượng điểm nóng pháp lý, viện dẫn chính xác điều luật và mức phạt dự kiến.',
   },
   {
@@ -179,7 +179,7 @@ export function HealthCheckPage({ onSelectPackage, onSaveLead }: HealthCheckPage
                 <td className="px-5 py-3 font-medium">Ngôn ngữ báo cáo</td>
                 <td className="px-5 py-3">Tiếng Việt</td>
                 <td className="px-5 py-3">Tiếng Việt</td>
-                <td className="px-5 py-3">Song ngữ Việt – Anh</td>
+                <td className="px-5 py-3">Song ngữ Việt, Anh</td>
               </tr>
               <tr>
                 <td className="px-5 py-3 font-medium">Giờ tư vấn Luật sư kèm theo</td>

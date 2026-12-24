@@ -59,6 +59,15 @@ export const ROUTE_SEO: Record<Exclude<PageRoute, 'services'>, SeoMeta> = {
     robots: 'index, follow',
     ogType: 'website',
   },
+  principles: {
+    title: 'Nguyên Tắc Làm Việc Của Moonro | Moonro Legal',
+    description:
+      'Cam kết nguyên tắc làm việc của Moonro Legal: tuyệt đối bảo mật dữ liệu khách hàng, tư vấn minh bạch chính sách đã bỏ, đã thêm, không vẽ thêm báo giá.',
+    keywords:
+      'nguyên tắc làm việc moonro, bảo mật dữ liệu khách hàng, tư vấn minh bạch, moonro legal',
+    robots: 'index, follow',
+    ogType: 'website',
+  },
   crm: {
     title: 'Cổng Quản Trị CRM Nội Bộ | Moonro Legal',
     description:

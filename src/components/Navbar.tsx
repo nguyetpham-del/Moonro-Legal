@@ -132,13 +132,19 @@ export function Navbar({
     {
       key: 'contact',
       label: 'Liên hệ',
-      isGroupActive: currentRoute === 'consult',
+      isGroupActive: currentRoute === 'consult' || currentRoute === 'principles',
       items: [
         {
           label: 'Tư vấn 24/7',
           description: 'Kết nối luật sư trực tuyến bảo mật NDA',
           action: () => handleSelectRoute('consult'),
           isActive: () => currentRoute === 'consult',
+        },
+        {
+          label: 'Nguyên tắc làm việc',
+          description: 'Bảo mật dữ liệu & tư vấn minh bạch (có link riêng)',
+          action: () => handleSelectRoute('principles'),
+          isActive: () => currentRoute === 'principles',
         },
         {
           label: 'Thông tin liên hệ & Văn phòng',

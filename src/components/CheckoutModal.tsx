@@ -216,7 +216,7 @@ export function CheckoutModal({
                   </div>
                   <div className="flex items-baseline justify-between gap-4 border-b border-[#F3F1EC] pb-2.5">
                     <span className="shrink-0 text-[#4A5568]">Ngân hàng</span>
-                    <span className="text-right font-medium text-[#0B1628]">Vietcombank — CN Hà Nội</span>
+                    <span className="text-right font-medium text-[#0B1628]">Vietcombank, CN Hà Nội</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-4 border-b border-[#F3F1EC] pb-2.5">
                     <span className="shrink-0 text-[#4A5568]">Chủ tài khoản</span>
@@ -229,7 +229,7 @@ export function CheckoutModal({
                     </span>
                   </div>
                   <p className="pt-1 text-xs leading-relaxed text-[#64748B]">
-                    Lưu ý: Đây là quy trình thanh toán mô phỏng trong môi trường trình diễn — hệ thống chưa thực hiện trừ tiền thực tế.
+                    Lưu ý: Đây là quy trình thanh toán mô phỏng trong môi trường trình diễn, hệ thống chưa thực hiện trừ tiền thực tế.
                   </p>
                 </div>
               </div>

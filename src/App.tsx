@@ -53,9 +53,11 @@ import { HealthCheckPage } from './components/HealthCheckPage';
 import { LegalLookupPage } from './components/LegalLookupPage';
 import { ConsultPage } from './components/ConsultPage';
 import { BlogPage } from './components/BlogPage';
+import { WorkingPrinciplesPage } from './components/WorkingPrinciplesPage';
 import { CrmDashboard } from './components/CrmDashboard';
 import { CheckoutModal } from './components/CheckoutModal';
 import { BlogEditorModal } from './components/BlogEditorModal';
+import { PRINCIPLES_SHARE_SLUG } from './data/workingPrinciples';
 import { applySeoMeta, getSeoForRoute } from './utils/seo';
 
 function tsToIso(val: unknown): string {
@@ -90,8 +92,22 @@ function writeLocalBlogPosts(posts: BlogPost[]): void {
   }
 }
 
+function isPrinciplesShareLocation(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  return (
+    params.get('muc') === PRINCIPLES_SHARE_SLUG ||
+    window.location.hash === `#${PRINCIPLES_SHARE_SLUG}`
+  );
+}
+
 export default function App() {
-  const [route, setRoute] = useState<PageRoute>('home');
+  const [route, setRoute] = useState<PageRoute>(() =>
+    isPrinciplesShareLocation() ? 'principles' : 'home'
+  );
+  const [standalonePrinciples, setStandalonePrinciples] = useState<boolean>(() =>
+    isPrinciplesShareLocation()
+  );
   const [serviceTab, setServiceTab] = useState<ServiceTab>('incorporation');
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -127,6 +143,42 @@ export default function App() {
   useEffect(() => {
     applySeoMeta(getSeoForRoute(route, serviceTab));
   }, [route, serviceTab]);
+
+  // Listen to browser navigation changes for the standalone shareable link
+  useEffect(() => {
+    const syncFromUrl = () => {
+      if (isPrinciplesShareLocation()) {
+        setRoute('principles');
+        setStandalonePrinciples(true);
+      } else {
+        setStandalonePrinciples(false);
+      }
+    };
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', syncFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('hashchange', syncFromUrl);
+    };
+  }, []);
+
+  const enterStandalonePrinciples = useCallback(() => {
+    setRoute('principles');
+    setStandalonePrinciples(true);
+    if (typeof window !== 'undefined') {
+      const nextUrl = `${window.location.pathname}?muc=${PRINCIPLES_SHARE_SLUG}`;
+      window.history.pushState(null, '', nextUrl);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const exitStandaloneToRoute = useCallback((nextRoute: PageRoute) => {
+    setStandalonePrinciples(false);
+    setRoute(nextRoute);
+    if (typeof window !== 'undefined' && isPrinciplesShareLocation()) {
+      window.history.pushState(null, '', window.location.pathname);
+    }
+  }, []);
 
   // Persist local (pre-login) blog posts so page reloads never lose drafts or published posts
   useEffect(() => {
@@ -606,7 +658,7 @@ export default function App() {
           riskLevel: 'chua_danh_gia',
           stage: 'da_bao_gia',
           source: 'thanh_toan',
-          notes: `Đặt gói ${orderPayload.packageName} — Mã đơn ${orderPayload.orderCode}.`,
+          notes: `Đặt gói ${orderPayload.packageName}, mã đơn ${orderPayload.orderCode}.`,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
@@ -955,12 +1007,21 @@ export default function App() {
     setBlogEditorOpen(true);
   };
 
+  if (route === 'principles' && standalonePrinciples) {
+    return (
+      <WorkingPrinciplesPage
+        standalone
+        onExitToHome={() => exitStandaloneToRoute('home')}
+      />
+    );
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#0B1628]">
       <Navbar
         currentRoute={route}
         currentServiceTab={serviceTab}
-        onNavigate={setRoute}
+        onNavigate={exitStandaloneToRoute}
         onOpenServiceTab={openServiceTab}
       />
 
@@ -1026,6 +1087,13 @@ export default function App() {
             onOpenEditor={openEditor}
             onDeletePost={handleDeleteBlog}
             canManagePost={canManagePost}
+          />
+        )}
+
+        {route === 'principles' && (
+          <WorkingPrinciplesPage
+            onEnterStandalone={enterStandalonePrinciples}
+            onExitToHome={() => exitStandaloneToRoute('home')}
           />
         )}
 

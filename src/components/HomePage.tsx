@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Lock, PenLine, Search, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, Lock, PenLine, ShieldCheck } from 'lucide-react';
 import { ASSETS, BLOG_CATEGORY_LABELS, HEALTH_CHECK_PACKAGES, PRACTICE_AREAS } from '../data/legalData';
 import type { BlogPost, HealthCheckPackage, PageRoute, RiskLevel, ServiceTab } from '../types/legal';
 import { formatVnd } from '../utils/legalLogic';
@@ -42,13 +42,13 @@ export function HomePage({
         <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-center lg:col-span-6">
             <p className="text-sm font-medium text-[#9A7B3E]">
-              moonrolegal.com · Pháp lý doanh nghiệp Việt Nam
+              Moonro Legal · Pháp Lý Doanh Nghiệp Toàn Diện
             </p>
             <h1 className="font-editorial mt-4 text-[clamp(2.25rem,4.2vw,3.75rem)] font-bold leading-[1.12] tracking-tight text-[#0B1628]">
-              Kiến trúc pháp lý vững chắc cho doanh nghiệp tăng trưởng
+              Pháp Lý Doanh Nghiệp Toàn Diện cho Doanh Nghiệp Tăng Trưởng
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4A5568]">
-              Từ gói khám sức khỏe pháp lý định kỳ, tra cứu văn bản luật chuẩn hóa đến tư vấn chuyên gia trực tuyến 24/7 bảo mật tuyệt đối — đồng bộ trên một nền tảng CRM minh bạch.
+              Từ tư vấn thành lập doanh nghiệp, kế toán báo cáo thuế, kế toán trọn gói, bảo hiểm xã hội, đến khám sức khỏe pháp lý doanh nghiệp. Tất cả được đồng bộ trên một nền tảng xuyên suốt và thống nhất toàn diện.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -62,12 +62,30 @@ export function HomePage({
               </button>
               <button
                 type="button"
-                onClick={() => go('lookup')}
+                onClick={() => go('principles')}
                 className="inline-flex cursor-pointer items-center gap-2 border-b border-[#0B1628] py-1.5 text-sm font-medium text-[#0B1628] transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E] whitespace-nowrap"
               >
-                <Search className="h-4 w-4" />
-                Tra cứu luật doanh nghiệp
+                <ShieldCheck className="h-4 w-4" />
+                Nguyên tắc làm việc
               </button>
+            </div>
+
+            <div className="mt-7 flex items-start gap-2.5 border-t border-[#E2E4E9] pt-5">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#9A7B3E]" aria-hidden="true" />
+              <div className="max-w-xl text-xs leading-relaxed text-[#2D3748] sm:text-sm">
+                <p>
+                  <strong className="font-semibold text-[#0B1628]">Nguyên tắc làm việc của Moonro:</strong>{' '}
+                  Tuyệt đối bảo mật thông tin và dữ liệu khách hàng, cam kết không chia sẻ cho bất kỳ bên thứ ba nào. Moonro Legal tư vấn minh bạch cái nào chính sách đã bỏ, đã thêm, không vẽ thêm để báo giá khách hàng.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => go('principles')}
+                  className="mt-1.5 inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#9A7B3E] underline-offset-4 hover:text-[#0B1628] hover:underline"
+                >
+                  Xem riêng trang Nguyên tắc làm việc để chia sẻ
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           </div>
 
@@ -359,18 +377,18 @@ export function HomePage({
             <div className="flex flex-wrap items-center gap-4 text-xs text-[#B5944E]">
               <span className="inline-flex items-center gap-1.5">
                 <Lock className="h-3.5 w-3.5" />
-                Bảo mật NDA tuyệt đối
+                Tuyệt đối bảo mật thông tin &amp; dữ liệu khách hàng
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                Phân quyền CRM theo tài khoản xác thực
+                Cam kết không chia sẻ cho bên thứ ba
               </span>
             </div>
             <h2 className="font-editorial mt-3 text-2xl font-bold text-white sm:text-3xl">
               Cần giải đáp gấp một rủi ro hợp đồng hoặc thanh tra?
             </h2>
             <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#CBD2D9]">
-              Kết nối ngay với kênh tư vấn chuyên gia trực tuyến 24/7 hoặc gửi phiếu vụ việc bảo mật cho Luật sư thành viên của Moonro Legal.
+              Nguyên tắc bất biến của Moonro là tuyệt đối bảo mật thông tin khách hàng và dữ liệu doanh nghiệp, không chia sẻ cho bất kỳ bên thứ ba nào. Kết nối ngay kênh tư vấn 24/7 cùng Luật sư thành viên của chúng tôi.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">

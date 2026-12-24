@@ -161,7 +161,7 @@ export function ConsultPage({
         <div className="flex items-center gap-3 rounded-lg border border-[#E2E4E9] bg-white p-3 shrink-0">
           <SafeImage
             src={ASSETS.lawyerPortrait}
-            alt="LS. Phạm Minh Nguyệt — Luật sư Điều hành Moonro Legal"
+            alt="LS. Phạm Minh Nguyệt, Luật sư Điều hành Moonro Legal"
             className="h-12 w-12 rounded-md object-cover object-top"
           />
           <div className="text-xs">

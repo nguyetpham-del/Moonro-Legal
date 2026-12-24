@@ -370,7 +370,7 @@ export function estimateTaxAccountingFee(input: TaxFeeEstimateInput): TaxFeeEsti
     riskNotes.push('Đồng bộ bảng lương, hợp đồng lao động, khấu trừ thuế TNCN và hồ sơ BHXH tránh truy thu.');
   }
   if (input.includeTransferPricingOrRefund) {
-    riskNotes.push('Cần chuẩn bị hồ sơ xác định giá giao dịch liên kết (NĐ 132/2020) trước thời điểm quyết toán.');
+    riskNotes.push('Cần chuẩn bị hồ sơ xác định giá giao dịch liên kết (NĐ 132/2020, sửa đổi bởi NĐ 20/2025) trước thời điểm quyết toán.');
   }
 
   return {

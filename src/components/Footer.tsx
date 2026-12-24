@@ -69,6 +69,11 @@ export function Footer({ onNavigate, onOpenServiceTab }: FooterProps) {
                 </button>
               </li>
               <li>
+                <button type="button" onClick={() => go('principles')} className="cursor-pointer hover:text-white">
+                  Nguyên tắc làm việc
+                </button>
+              </li>
+              <li>
                 <button type="button" onClick={() => go('crm')} className="cursor-pointer hover:text-white">
                   Cổng quản trị CRM
                 </button>

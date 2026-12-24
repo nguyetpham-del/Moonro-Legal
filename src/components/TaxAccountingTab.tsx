@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Check, CheckCircle2 } from 'lucide-react';
 import {
   ASSETS,
+  POLICY_TRANSPARENCY_UPDATES,
   TAX_ACCOUNTING_PACKAGES,
   TAX_COMPLIANCE_STEPS,
   TAX_FILING_DEADLINES,
@@ -15,6 +16,7 @@ import {
   isValidVnPhone,
   type TaxBusinessSector,
 } from '../utils/legalLogic';
+import { AccountingPriceTable } from './AccountingPriceTable';
 import { SafeImage } from './SafeImage';
 
 interface TaxAccountingTabProps {
@@ -110,7 +112,7 @@ export function TaxAccountingTab({
         contactName: contactName.trim(),
         email: email.trim(),
         phone: phone.trim(),
-        packageInterest: `Kế toán thuế — ${recommendedPkg.name}`,
+        packageInterest: `Kế toán thuế: ${recommendedPkg.name}`,
         riskScore: 0,
         riskLevel: 'chua_danh_gia',
         source: 'tu_van_24_7',
@@ -134,7 +136,7 @@ export function TaxAccountingTab({
       <section className="grid items-stretch gap-8 py-10 lg:grid-cols-12">
         <div className="flex flex-col justify-center lg:col-span-6">
           <p className="text-sm leading-relaxed text-[#4A5568] sm:text-base">
-            Kết hợp chuyên môn kế toán trưởng và luật sư thuế doanh nghiệp nhằm kiểm soát chặt chẽ hóa đơn điện tử, kê khai GTGT – TNCN – TNDN đúng hạn, tối ưu chi phí hợp lý hợp lệ và bảo vệ doanh nghiệp an toàn trước các đợt thanh tra, quyết toán thuế.
+            Kết hợp chuyên môn kế toán trưởng và luật sư thuế doanh nghiệp nhằm kiểm soát chặt chẽ hóa đơn điện tử, kê khai GTGT, TNCN, TNDN đúng hạn, tối ưu chi phí hợp lý hợp lệ và bảo vệ doanh nghiệp an toàn trước các đợt thanh tra, quyết toán thuế.
           </p>
 
           <div className="mt-7 grid grid-cols-3 gap-4 border-y border-[#E2E4E9] py-5">
@@ -187,7 +189,7 @@ export function TaxAccountingTab({
           Bảng gói dịch vụ kế toán &amp; Báo cáo thuế
         </h2>
         <p className="mt-2 text-sm text-[#4A5568]">
-          Biểu phí minh bạch theo quý, kết nối thanh toán trực tuyến và lưu trữ biên lai tờ khai trực tiếp trên CRM.
+          Biểu phí tham khảo minh bạch theo quý, kết nối thanh toán trực tuyến và lưu trữ biên lai tờ khai trực tiếp trên CRM.
         </p>
 
         <div className="mt-7 grid gap-6 lg:grid-cols-3">
@@ -251,10 +253,19 @@ export function TaxAccountingTab({
             </article>
           ))}
         </div>
+
+        <AccountingPriceTable
+          onScrollToQuoteForm={() => {
+            document.getElementById('bao-gia-ke-toan')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+        />
       </section>
 
       {/* Interactive Fee Estimator + Tax Intake Form */}
-      <section className="mt-8 grid gap-8 rounded-lg border border-[#E2E4E9] bg-white p-6 sm:p-8 lg:grid-cols-12">
+      <section
+        id="bao-gia-ke-toan"
+        className="mt-8 scroll-mt-20 grid gap-8 rounded-lg border border-[#E2E4E9] bg-white p-6 sm:p-8 lg:grid-cols-12"
+      >
         <div className="lg:col-span-7">
           <p className="text-sm font-medium text-[#9A7B3E]">Dự toán chi phí theo quy mô chứng từ</p>
           <h2 className="font-editorial mt-1.5 text-2xl font-bold text-[#0B1628]">
@@ -479,6 +490,47 @@ export function TaxAccountingTab({
         </div>
       </section>
 
+      {/* Transparent Policy Updates: Abolished vs Newly Added */}
+      <section className="mt-10 rounded-lg border border-[#E2E4E9] bg-white p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#9A7B3E]">
+          Cam kết tư vấn minh bạch của Moonro Legal
+        </p>
+        <h2 className="mt-1.5 text-2xl font-bold text-[#0B1628] sm:text-3xl">
+          Chính sách nào đã bỏ, chính sách nào đã thêm
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#4A5568]">
+          Moonro Legal tư vấn minh bạch dựa trên văn bản đang có hiệu lực thực tế, chỉ rõ quy định nào đã bãi bỏ và quy định nào mới bổ sung, tuyệt đối không vẽ thêm thủ tục để báo giá khách hàng.
+        </p>
+
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="rounded-lg border border-[#E2E4E9] bg-[#FAF9F6] p-5">
+            <h3 className="text-sm font-bold text-[#0B1628]">Đã bãi bỏ / Đã thay thế (không tính phí)</h3>
+            <ul className="mt-3 space-y-3 text-sm text-[#2D3748]">
+              {POLICY_TRANSPARENCY_UPDATES.filter((i) => i.status === 'removed').map((item) => (
+                <li key={item.title} className="border-b border-[#E2E4E9] pb-3 last:border-b-0 last:pb-0">
+                  <p className="font-semibold text-[#0B1628]">{item.title}</p>
+                  <p className="mt-0.5 text-xs font-medium text-[#9A7B3E]">{item.basis}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#4A5568]">{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-lg border border-[#E2E4E9] bg-[#FAF9F6] p-5">
+            <h3 className="text-sm font-bold text-[#0B1628]">Mới bổ sung / Đang áp dụng</h3>
+            <ul className="mt-3 space-y-3 text-sm text-[#2D3748]">
+              {POLICY_TRANSPARENCY_UPDATES.filter((i) => i.status === 'added').map((item) => (
+                <li key={item.title} className="border-b border-[#E2E4E9] pb-3 last:border-b-0 last:pb-0">
+                  <p className="font-semibold text-[#0B1628]">{item.title}</p>
+                  <p className="mt-0.5 text-xs font-medium text-[#0F766E]">{item.basis}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#4A5568]">{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Statutory Tax Filing Deadlines Table */}
       <section className="py-10">
         <h2 className="font-editorial text-2xl font-bold text-[#0B1628] sm:text-3xl">
@@ -495,14 +547,19 @@ export function TaxAccountingTab({
               </tr>
             </thead>
             <tbody className="divide-y divide-[#F3F1EC] text-[#2D3748]">
-              {TAX_FILING_DEADLINES.map((row) => (
-                <tr key={row.report}>
-                  <td className="px-5 py-3.5 font-medium text-[#0B1628]">{row.report}</td>
-                  <td className="px-5 py-3.5 text-xs text-[#64748B]">{row.cadence}</td>
-                  <td className="px-5 py-3.5 font-medium tabular-nums">{row.deadline}</td>
-                  <td className="px-5 py-3.5 text-xs text-[#4A5568]">{row.note}</td>
-                </tr>
-              ))}
+              {TAX_FILING_DEADLINES.map((row) => {
+                const isAbolished = row.report.includes('Đã bãi bỏ');
+                return (
+                  <tr key={row.report} className={isAbolished ? 'bg-[#FAF9F6] text-[#64748B]' : ''}>
+                    <td className={`px-5 py-3.5 font-medium ${isAbolished ? 'text-[#64748B]' : 'text-[#0B1628]'}`}>
+                      {row.report}
+                    </td>
+                    <td className="px-5 py-3.5 text-xs text-[#64748B]">{row.cadence}</td>
+                    <td className="px-5 py-3.5 font-medium tabular-nums">{row.deadline}</td>
+                    <td className="px-5 py-3.5 text-xs text-[#4A5568]">{row.note}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

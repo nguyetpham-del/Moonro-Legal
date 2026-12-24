@@ -1,4 +1,4 @@
-export type PageRoute = 'home' | 'services' | 'health-check' | 'lookup' | 'consult' | 'blog' | 'crm';
+export type PageRoute = 'home' | 'services' | 'health-check' | 'lookup' | 'consult' | 'blog' | 'principles' | 'crm';
 
 export type ServiceTab = 'incorporation' | 'ip-brand' | 'tax-accounting';
 
