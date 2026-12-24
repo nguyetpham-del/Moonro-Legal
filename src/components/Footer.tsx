@@ -17,7 +17,7 @@ export function Footer({ onNavigate, onOpenServiceTab }: FooterProps) {
   };
 
   return (
-    <footer className="border-t border-[#E2E4E9] bg-[#0B1628] text-[#E2E4E9]">
+    <footer id="lien-he" className="scroll-mt-16 border-t border-[#E2E4E9] bg-[#0B1628] text-[#E2E4E9]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">

@@ -957,7 +957,12 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#0B1628]">
-      <Navbar currentRoute={route} onNavigate={setRoute} />
+      <Navbar
+        currentRoute={route}
+        currentServiceTab={serviceTab}
+        onNavigate={setRoute}
+        onOpenServiceTab={openServiceTab}
+      />
 
       {toast && (
         <div
