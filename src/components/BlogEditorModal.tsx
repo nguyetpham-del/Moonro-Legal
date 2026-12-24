@@ -8,6 +8,8 @@ import { MarkdownArticle } from './MarkdownArticle';
 interface BlogEditorModalProps {
   initialPost?: BlogPost | null;
   defaultAuthorName: string;
+  isAuthenticated: boolean;
+  onSignIn: () => Promise<void>;
   onClose: () => void;
   onSavePost: (payload: {
     id?: string;
@@ -35,6 +37,8 @@ const COVER_OPTIONS = [
 export function BlogEditorModal({
   initialPost,
   defaultAuthorName,
+  isAuthenticated,
+  onSignIn,
   onClose,
   onSavePost,
 }: BlogEditorModalProps) {
@@ -110,7 +114,8 @@ export function BlogEditorModal({
   const handleSubmit = async (targetStatus: BlogStatus) => {
     setError('');
     const finalTitle = title.trim();
-    const finalSlug = generateVietnameseSlug(slug.trim() || finalTitle);
+    const rawSlug = generateVietnameseSlug(slug.trim() || finalTitle);
+    const finalSlug = rawSlug.length >= 3 ? rawSlug : `${rawSlug}-bai-viet`;
     const finalExcerpt = excerpt.trim();
     const finalContent = content.trim();
     const finalAuthor = authorName.trim();
@@ -128,7 +133,7 @@ export function BlogEditorModal({
       return;
     }
     if (finalAuthor.length < 2) {
-      setError('Vui lòng nhập tên tác giả.');
+      setError('Vui lòng nhập tên tác giả (tối thiểu 2 ký tự).');
       return;
     }
 
@@ -137,7 +142,7 @@ export function BlogEditorModal({
       await onSavePost({
         id: initialPost?.id,
         title: finalTitle.slice(0, 200),
-        slug: finalSlug,
+        slug: finalSlug.slice(0, 180),
         category,
         excerpt: finalExcerpt.slice(0, 500),
         content: finalContent.slice(0, 30000),
@@ -150,7 +155,8 @@ export function BlogEditorModal({
       });
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không thể lưu bài viết. Vui lòng thử lại.');
+      console.error('Save blog error:', err);
+      setError('Không thể lưu bài viết lên hệ thống. Vui lòng kiểm tra lại kết nối hoặc đăng nhập lại.');
     } finally {
       setSavingStatus(null);
     }
@@ -186,6 +192,20 @@ export function BlogEditorModal({
 
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto p-6">
+          {!isAuthenticated && (
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#9A7B3E]/40 bg-[#9A7B3E]/10 px-4 py-3 text-xs text-[#0B1628]">
+              <p className="leading-relaxed">
+                <strong>Bạn chưa đăng nhập Google.</strong> Bài viết vẫn được lưu trên trình duyệt này (không mất khi tải lại trang), nhưng chỉ hiển thị công khai cho mọi người sau khi đăng nhập &amp; đồng bộ.
+              </p>
+              <button
+                type="button"
+                onClick={() => void onSignIn()}
+                className="cursor-pointer rounded-md bg-[#0B1628] px-3 py-1.5 font-medium text-white hover:bg-[#1D3557] whitespace-nowrap shrink-0"
+              >
+                Đăng nhập Google
+              </button>
+            </div>
+          )}
           <div className="grid gap-6 lg:grid-cols-12">
             {/* Main Editor Column */}
             <div className="space-y-4 lg:col-span-8">

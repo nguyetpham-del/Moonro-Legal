@@ -8,12 +8,25 @@ import { SafeImage } from './SafeImage';
 
 interface BlogPageProps {
   posts: BlogPost[];
+  localPostCount: number;
+  isAuthenticated: boolean;
+  syncingLocal: boolean;
+  onSyncLocal: () => Promise<void>;
   onOpenEditor: (post?: BlogPost | null) => void;
   onDeletePost: (post: BlogPost) => Promise<void>;
   canManagePost: (post: BlogPost) => boolean;
 }
 
-export function BlogPage({ posts, onOpenEditor, onDeletePost, canManagePost }: BlogPageProps) {
+export function BlogPage({
+  posts,
+  localPostCount,
+  isAuthenticated,
+  syncingLocal,
+  onSyncLocal,
+  onOpenEditor,
+  onDeletePost,
+  canManagePost,
+}: BlogPageProps) {
   const [categoryFilter, setCategoryFilter] = useState<'all' | BlogCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
@@ -174,6 +187,26 @@ export function BlogPage({ posts, onOpenEditor, onDeletePost, canManagePost }: B
           Viết bài mới
         </button>
       </div>
+
+      {localPostCount > 0 && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#9A7B3E]/40 bg-[#9A7B3E]/10 px-4 py-3 text-sm text-[#0B1628]">
+          <p>
+            Có <strong>{localPostCount} bài viết</strong> đang lưu trên trình duyệt này (chưa đồng bộ công khai).
+          </p>
+          <button
+            type="button"
+            disabled={syncingLocal}
+            onClick={() => void onSyncLocal()}
+            className="cursor-pointer rounded-md bg-[#0B1628] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#1D3557] disabled:opacity-60 whitespace-nowrap shrink-0"
+          >
+            {syncingLocal
+              ? 'Đang đồng bộ...'
+              : isAuthenticated
+              ? 'Đồng bộ lên hệ thống'
+              : 'Đăng nhập để đồng bộ'}
+          </button>
+        </div>
+      )}
 
       {/* Filters & Search */}
       <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

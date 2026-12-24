@@ -8,6 +8,7 @@ import type {
   OrderRecord,
   StatuteDocument,
 } from '../types/legal';
+import { SOCIAL_INSURANCE_LAW_2024_CONTENT } from './socialInsuranceLaw2024';
 
 export const ASSETS = {
   heroBoardroom: '/src/assets/images/hero_legal_boardroom_1797783899213.jpg',
@@ -270,6 +271,26 @@ export const STATUTE_LIBRARY: StatuteDocument[] = [
 ];
 
 export const SEEDED_BLOG_POSTS: BlogPost[] = [
+  {
+    id: 'seed-luat-bao-hiem-xa-hoi-2024',
+    title: 'Toàn văn Luật Bảo hiểm xã hội 2024 (hiệu lực từ 01/07/2025) & những điểm mới trọng tâm',
+    slug: 'toan-van-luat-bao-hiem-xa-hoi-2024',
+    category: 'lao_dong',
+    excerpt:
+      'Tổng hợp toàn văn Luật Bảo hiểm xã hội gồm 11 Chương, 141 Điều có hiệu lực từ 01/07/2025, kèm tóm tắt điểm mới về đối tượng đóng bắt buộc, điều kiện lương hưu 15 năm và chế tài chậm đóng, trốn đóng.',
+    content: SOCIAL_INSURANCE_LAW_2024_CONTENT,
+    coverImage: ASSETS.corporateGovernance,
+    authorUid: 'moonro-editorial',
+    authorName: 'Ban Biên tập Moonro Legal',
+    authorTitle: 'Phòng Pháp chế Lao động & Tuân thủ — Moonro Legal',
+    tags: ['Luật BHXH 2024', 'Bảo hiểm xã hội', 'Lao động', 'Tuân thủ doanh nghiệp'],
+    readTimeMinutes: 60,
+    status: 'published',
+    publishedAt: '2026-12-24T12:35:00.000Z',
+    createdAt: '2026-12-24T12:35:00.000Z',
+    updatedAt: '2026-12-24T12:35:00.000Z',
+    isSeeded: true,
+  },
   {
     id: 'seed-kham-suc-khoe-phap-ly-2026',
     title: 'Khám sức khỏe pháp lý doanh nghiệp 2026: 5 điểm mù khiến SME dễ mất quyền kiểm soát',

@@ -67,6 +67,29 @@ function tsToIso(val: unknown): string {
   return new Date().toISOString();
 }
 
+const LOCAL_BLOG_STORAGE_KEY = 'moonro_local_blog_posts_v1';
+
+function readLocalBlogPosts(): BlogPost[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(LOCAL_BLOG_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalBlogPosts(posts: BlogPost[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(LOCAL_BLOG_STORAGE_KEY, JSON.stringify(posts));
+  } catch {
+    // Ignore storage quota or iframe restrictions
+  }
+}
+
 export default function App() {
   const [route, setRoute] = useState<PageRoute>('home');
   const [serviceTab, setServiceTab] = useState<ServiceTab>('incorporation');
@@ -78,9 +101,10 @@ export default function App() {
   const [blogEditorOpen, setBlogEditorOpen] = useState(false);
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
 
-  // Domain state (synced from Firestore when authenticated; seeded fallback for public preview)
+  // Domain state (synced from Firestore when authenticated; localStorage persistence for guest blog posts)
   const [remoteBlogPosts, setRemoteBlogPosts] = useState<BlogPost[]>([]);
-  const [sessionBlogPosts, setSessionBlogPosts] = useState<BlogPost[]>([]);
+  const [sessionBlogPosts, setSessionBlogPosts] = useState<BlogPost[]>(() => readLocalBlogPosts());
+  const [syncingLocalBlogs, setSyncingLocalBlogs] = useState(false);
   const [leads, setLeads] = useState<CrmLead[]>(DEMO_CRM_LEADS);
   const [orders, setOrders] = useState<OrderRecord[]>(DEMO_ORDERS);
   const [consultations, setConsultations] = useState<ConsultationTicket[]>(DEMO_CONSULTATIONS);
@@ -103,6 +127,11 @@ export default function App() {
   useEffect(() => {
     applySeoMeta(getSeoForRoute(route, serviceTab));
   }, [route, serviceTab]);
+
+  // Persist local (pre-login) blog posts so page reloads never lose drafts or published posts
+  useEffect(() => {
+    writeLocalBlogPosts(sessionBlogPosts);
+  }, [sessionBlogPosts]);
 
   // Auth listener
   useEffect(() => {
@@ -301,9 +330,13 @@ export default function App() {
     }
   }, [authLoading, user, loadPublicBlogs, loadPrivateWorkspace]);
 
-  const combinedBlogPosts = [...sessionBlogPosts, ...remoteBlogPosts, ...SEEDED_BLOG_POSTS].filter(
-    (post, idx, arr) => arr.findIndex((p) => p.id === post.id) === idx
-  );
+  const combinedBlogPosts = [...sessionBlogPosts, ...remoteBlogPosts, ...SEEDED_BLOG_POSTS]
+    .filter((post, idx, arr) => arr.findIndex((p) => p.id === post.id) === idx)
+    .sort((a, b) => {
+      const timeA = Date.parse(a.publishedAt || a.updatedAt || a.createdAt) || 0;
+      const timeB = Date.parse(b.publishedAt || b.updatedAt || b.createdAt) || 0;
+      return timeB - timeA;
+    });
 
   const canManagePost = useCallback(
     (post: BlogPost): boolean => {
@@ -707,9 +740,10 @@ export default function App() {
   }) => {
     const nowIso = new Date().toISOString();
 
-    if (user && user.emailVerified && !payload.id?.startsWith('session-blog-')) {
+    if (user && user.emailVerified) {
       try {
-        if (payload.id) {
+        const isExistingRemote = Boolean(payload.id && !payload.id.startsWith('session-blog-'));
+        if (isExistingRemote && payload.id) {
           await updateDoc(doc(db, 'blogPosts', payload.id), {
             title: payload.title,
             slug: payload.slug,
@@ -758,6 +792,9 @@ export default function App() {
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
+        if (payload.id?.startsWith('session-blog-')) {
+          setSessionBlogPosts((prev) => prev.filter((p) => p.id !== payload.id));
+        }
         setRemoteBlogPosts((prev) => [
           {
             id: ref.id,
@@ -769,7 +806,7 @@ export default function App() {
           },
           ...prev,
         ]);
-        showNotice(payload.status === 'published' ? 'Bài viết đã được xuất bản lên blog!' : 'Đã lưu bản nháp vào đám mây.');
+        showNotice(payload.status === 'published' ? 'Bài viết đã được xuất bản công khai!' : 'Đã lưu bản nháp vào đám mây.');
         return;
       } catch (err) {
         handleFirestoreError(err, payload.id ? OperationType.UPDATE : OperationType.CREATE, 'blogPosts');
@@ -805,9 +842,64 @@ export default function App() {
       ]);
       showNotice(
         payload.status === 'published'
-          ? 'Đã đăng bài trong phiên hiện tại. Đăng nhập Google ở CRM để lưu vĩnh viễn.'
-          : 'Đã lưu bản nháp tạm thời.'
+          ? 'Đã lưu bài trên trình duyệt này. Đăng nhập Google để xuất bản công khai.'
+          : 'Đã lưu bản nháp trên trình duyệt này.'
       );
+    }
+  };
+
+  const handleSyncLocalBlogsToCloud = async () => {
+    if (!user || !user.emailVerified) {
+      await handleSignIn();
+      return;
+    }
+    if (sessionBlogPosts.length === 0) return;
+
+    setSyncingLocalBlogs(true);
+    const syncedIds: string[] = [];
+    const addedRemote: BlogPost[] = [];
+    const nowIso = new Date().toISOString();
+
+    try {
+      for (const localPost of sessionBlogPosts) {
+        const safeSlug = localPost.slug.length >= 3 ? localPost.slug.slice(0, 180) : `${localPost.slug}-bai-viet`;
+        const ref = await addDoc(collection(db, 'blogPosts'), {
+          title: localPost.title.slice(0, 200),
+          slug: safeSlug,
+          category: localPost.category,
+          excerpt: localPost.excerpt.slice(0, 500),
+          content: localPost.content.slice(0, 30000),
+          coverImage: localPost.coverImage,
+          authorUid: user.uid,
+          authorName: localPost.authorName.slice(0, 120),
+          authorTitle: localPost.authorTitle.slice(0, 120),
+          tags: localPost.tags.slice(0, 8),
+          readTimeMinutes: localPost.readTimeMinutes,
+          status: localPost.status,
+          publishedAt: localPost.status === 'published' ? serverTimestamp() : null,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+        syncedIds.push(localPost.id);
+        addedRemote.push({
+          ...localPost,
+          id: ref.id,
+          authorUid: user.uid,
+          publishedAt: localPost.status === 'published' ? nowIso : null,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+        });
+      }
+      if (addedRemote.length > 0) {
+        setRemoteBlogPosts((prev) => [...addedRemote, ...prev]);
+        setSessionBlogPosts((prev) => prev.filter((p) => !syncedIds.includes(p.id)));
+        showNotice(`Đã đồng bộ ${addedRemote.length} bài viết lên hệ thống!`);
+      }
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, 'blogPosts');
+      showNotice('Đồng bộ chưa hoàn tất. Vui lòng thử lại.');
+    } finally {
+      setSyncingLocalBlogs(false);
     }
   };
 
@@ -922,6 +1014,10 @@ export default function App() {
         {route === 'blog' && (
           <BlogPage
             posts={combinedBlogPosts}
+            localPostCount={sessionBlogPosts.length}
+            isAuthenticated={Boolean(user && user.emailVerified)}
+            syncingLocal={syncingLocalBlogs}
+            onSyncLocal={handleSyncLocalBlogsToCloud}
             onOpenEditor={openEditor}
             onDeletePost={handleDeleteBlog}
             canManagePost={canManagePost}
@@ -966,6 +1062,8 @@ export default function App() {
         <BlogEditorModal
           initialPost={editingPost}
           defaultAuthorName={user?.displayName ?? 'Ban Biên tập Moonro Legal'}
+          isAuthenticated={Boolean(user && user.emailVerified)}
+          onSignIn={handleSignIn}
           onClose={() => {
             setBlogEditorOpen(false);
             setEditingPost(null);
